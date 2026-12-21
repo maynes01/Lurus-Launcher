@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lurus Launcher — Minecraft без лишнего шума</title>
+    <meta
+      name="description"
+      content="Lurus Launcher — спокойный лаунчер Minecraft для Windows. Моды и контент с Modrinth, сборки, автоматическая Java и обновления — в одном месте. Скачайте бесплатно."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Lurus Launcher" />
+    <meta property="og:title" content="Lurus Launcher — Minecraft без лишнего шума" />
+    <meta
+      property="og:description"
+      content="Моды с Modrinth, сборки, Java и обновления — в одном спокойном лаунчере. Для Windows 10/11."
+    />
+    <meta property="og:image" content="og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Тёмная обложка Lurus Launcher: каменный монолит с зеркальной сферой и огромным словом LAUNCHER." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lurus Launcher — Minecraft без лишнего шума" />
+    <meta
+      name="twitter:description"
+      content="Моды с Modrinth, сборки, Java и обновления — в одном спокойном лаунчере. Для Windows 10/11."
+    />
+    <meta name="twitter:image" content="og-image.jpg" />
+    <link rel="icon" href="assets/lurus-icon-64.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="preload" as="image" href="assets/hero-object.webp" type="image/webp" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M8 6h10v10" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M4 12h16m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v16m-6-6 6 6 6-6" />
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 20V4m-6 6 6-6 6 6" />
+      </symbol>
+      <symbol id="i-arrows-diag" viewBox="0 0 24 24">
+        <path d="M4 11V4h7M4 4l7 7M20 13v7h-7m7 0-7-7" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m4 12 5.5 5.5L20 6" />
+      </symbol>
+      <symbol id="i-mods" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <path d="M14 17.5h7M17.5 14v7" />
+      </symbol>
+      <symbol id="i-builds" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+      </symbol>
+      <symbol id="i-java" viewBox="0 0 24 24">
+        <path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Zm11 1h2.2a2.6 2.6 0 0 1 0 5.2H16" />
+        <path d="M8 4c0 1.2 1.2 1.4 1.2 2.6S8 8 8 8M12 3c0 1.4 1.4 1.5 1.4 2.8S12 7.4 12 7.4M4 21h13" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5M4 17v-5h5" />
+        <path d="M6.1 8.2A7.5 7.5 0 0 1 19.4 10M17.9 15.8A7.5 7.5 0 0 1 4.6 14" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21a8 8 0 0 1 16 0" />
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24">
+        <path d="M3 12h4l2.2-6 4 12 2.3-6H21" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="m13 2-8 12h6l-1 8 9-13h-6l0-7Z" />
+      </symbol>
+      <symbol id="i-package" viewBox="0 0 24 24">
+        <path d="m12 3 9 4.7v8.6L12 21l-9-4.7V7.7L12 3Z" />
+        <path d="m3 7.7 9 4.8 9-4.8M12 12.5V21M7.5 5.3l9 4.8" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 4v16M4 12h16" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" id="top">
+      <div class="site-header__inner">
+        <a class="brand" href="#top">
+          <span class="brand__mark" aria-hidden="true">
+            <img src="assets/lurus-icon.png" width="32" height="32" alt="" />
+          </span>
+          <span class="brand__word">Lurus</span>
+          <span class="visually-hidden"> Launcher</span>
+          <span class="brand__rule" aria-hidden="true"></span>
+          <span class="brand__tag" aria-hidden="true">Minecraft<br />launcher</span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#about" data-nav-link>About</a>
+          <a href="#projects" data-nav-link>Projects</a>
+          <a href="#contact" data-nav-link>Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="header__releases"
+            href="https://github.com/maynes01/Lurus-Launcher-Releases/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Releases
+            <svg class="icon icon--12" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+          </a>
+          <a
+            class="button button--small"
+            href="https://github.com/maynes01/Lurus-Launcher-Releases/releases/download/v1.1.0/Lurus-Launcher-1.1.0-setup.exe"
+            data-download-link
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Скачать .exe
+            <svg class="icon icon--14" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Открыть меню"
+          >
+            <span class="menu-toggle__label" aria-hidden="true">Меню</span>
+            <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="mobile-menu__top">
+        <span class="eyebrow eyebrow--plain">Меню / Index</span>
+        <span class="mobile-menu__meta">Windows 10/11</span>
+      </div>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#about" data-mobile-link><span aria-hidden="true">01</span>About</a>
+        <a href="#projects" data-mobile-link><span aria-hidden="true">02</span>Projects</a>
+        <a href="#contact" data-mobile-link><span aria-hidden="true">03</span>Contact</a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a
+          class="button button--large button--block"
+          href="https://github.com/maynes01/Lurus-Launcher-Releases/releases/download/v1.1.0/Lurus-Launcher-1.1.0-setup.exe"
+          data-download-link
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Скачать для Windows (.exe)</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+        </a>
+        <a
+          class="text-link"
+          href="https://github.com/maynes01/Lurus-Launcher-Releases/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Releases
+          <svg class="icon icon--12" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+        </a>
+      </div>
+      <span class="mobile-menu__ring" aria-hidden="true"></span>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <!-- ────────────────────────────────────────────────────────────────
+           COVER / HERO
+           ──────────────────────────────────────────────────────────────── -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__atmosphere" aria-hidden="true">
+          <span class="hero__halo"></span>
+          <span class="hero__orbit hero__orbit--one"></span>
+          <span class="hero__orbit hero__orbit--two"></span>
+          <span class="hero__orbit-dot hero__orbit-dot--one"></span>
+          <span class="hero__orbit-dot hero__orbit-dot--two"></span>
+          <span class="hero__grain"></span>
+        </div>
+
+        <div class="hero__inner">
+          <div class="hero__stage">
+            <h1 class="hero__title" id="hero-title">
+            <span class="visually-hidden">Lurus </span>
+            <span class="hero__display">Launcher</span>
+          </h1>
+
+          <div class="hero__art" aria-hidden="true">
+            <picture>
+              <source srcset="assets/hero-object.webp" type="image/webp" />
+              <img
+                src="assets/hero-object.png"
+                width="1121"
+                height="1617"
+                alt=""
+                decoding="async"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          </div>
+
+          <div class="hero__copy">
+            <p class="hero__eyebrow">
+              <span class="hero__eyebrow-line" aria-hidden="true"></span>
+              Independent Minecraft launcher
+            </p>
+            <p class="hero__tagline">Minecraft <em>без лишнего</em> шума.</p>
+            <p class="hero__desc">
+              Моды с Modrinth, сборки, Java и обновления — в одном спокойном лаунчере. Ничего не
+              отвлекает от главного: игры.
+            </p>
+            <div class="hero__actions">
+              <a
+                class="button button--large hero__download"
+                href="https://github.com/maynes01/Lurus-Launcher-Releases/releases/download/v1.1.0/Lurus-Launcher-1.1.0-setup.exe"
+                data-download-link
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="button__label">Скачать для Windows <span class="button__ext">(.exe)</span></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              </a>
+              <a
+                class="text-link hero__releases"
+                href="https://github.com/maynes01/Lurus-Launcher-Releases/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub Releases
+                <svg class="icon icon--12" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+              </a>
+            </div>
+            <p class="hero__note">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Windows 10/11 · бесплатно</span>
+            </p>
+          </div>
+
+          <div class="hero__foot">
+            <a class="hero__explore-link" href="#projects">
+              <span>Explore</span>
+              <svg class="icon icon--14" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+            <span class="hero__index" aria-hidden="true"><span>001</span><i>/</i><span>005</span></span>
+            <a class="hero__next-link" href="#about">
+              <span class="hero__next-label"><b>Next</b> — О лаунчере</span>
+              <span class="hero__next-circle" aria-hidden="true">
+                <svg class="icon"><use href="#i-arrow-right" /></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ────────────────────────────────────────────────────────────────
+           ABOUT
+           ──────────────────────────────────────────────────────────────── -->
+      <section class="about section" id="about" aria-labelledby="about-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="eyebrow__index">01</span>About</span>
+            <span class="section-head__note">Built around the game</span>
+          </div>
+
+          <div class="about__grid">
+            <div class="about__lead">
+              <h2 class="display about__title" id="about-title" data-reveal>
+                Меньше лишнего.<br /> <em>Больше игры.</em>
+              </h2>
+              <p class="about__aside" data-reveal>
+                <span class="about__aside-line" aria-hidden="true"></span>
+                Lurus — это про игру,<br />а не про лаунчер.
+              </p>
+            </div>
+
+            <div class="about__body" data-reveal>
+              <p class="about__statement">
+                Lurus — лаунчер для Minecraft, в котором всё нужное находится сразу, а лишнее просто
+                отсутствует.
+              </p>
+              <p class="about__text">
+                Соберите профиль под своё настроение, установите моды из каталога, доверьте Java
+                лаунчеру и запускайте игру в один клик. Без баннеров, всплывающих окон и ручной
+                возни.
+              </p>
+
+              <dl class="facts" aria-label="Коротко о Lurus">
+                <div class="facts__row">
+                  <dt>Платформа</dt>
+                  <dd>Windows 10 / 11</dd>
+                </div>
+                <div class="facts__row">
+                  <dt>Каталог</dt>
+                  <dd>Modrinth</dd>
+                </div>
+                <div class="facts__row">
+                  <dt>Аккаунты</dt>
+                  <dd>Microsoft, Ely.by, офлайн</dd>
+                </div>
+                <div class="facts__row">
+                  <dt>Язык</dt>
+                  <dd>Русский</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ────────────────────────────────────────────────────────────────
+           PROJECTS / CAPABILITIES
+           ──────────────────────────────────────────────────────────────── -->
+      <section class="projects section" id="projects" aria-labelledby="projects-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="eyebrow__index">02</span>Projects</span>
+            <span class="section-head__note">Four essentials — nothing extra</span>
+          </div>
+
+          <div class="projects__intro">
+            <h2 class="display projects__title" id="projects-title" data-reveal>
+              Всё для игры.<br /> <em>Ничего сверх.</em>
+            </h2>
+            <p class="projects__lede" data-reveal>
+              Четыре части Lurus работают вместе, чтобы путь от ярлыка до мира занимал секунды.
+              Каждая — на своём месте.
+            </p>
+          </div>
+
+          <div class="features">
+            <!-- 01 / Mods & content -->
+            <article class="feature feature--mods" data-reveal>
+              <header class="feature__top">
+                <span class="feature__index">01</span>
+                <span class="feature__kicker">Mods &amp; content</span>
+                <span class="feature__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-mods" /></svg>
+                </span>
+              </header>
+
+              <div class="feature__main">
+                <div class="feature__copy">
+                  <h3 class="feature__title">Моды<br /> и контент</h3>
+                  <p class="feature__text">
+                    Ищите моды, шейдеры, ресурспаки и модпаки в каталоге Modrinth и устанавливайте
+                    их в выбранную сборку. Установленные моды можно включать и выключать.
+                  </p>
+                  <ul class="tags" aria-label="Источники контента">
+                    <li>Modrinth</li>
+                    <li>4 типа контента</li>
+                    <li>Вкл / выкл</li>
+                  </ul>
+                </div>
+
+                <div class="catalog" aria-hidden="true">
+                  <div class="catalog__head">
+                    <span>Каталог</span>
+                    <span>Modrinth</span>
+                  </div>
+                  <div class="catalog__rows">
+                    <div class="catalog__row is-active">
+                      <span class="catalog__num">01</span>
+                      <span class="catalog__name">Sodium</span>
+                      <span class="catalog__type">Оптимизация</span>
+                    </div>
+                    <div class="catalog__row">
+                      <span class="catalog__num">02</span>
+                      <span class="catalog__name">Iris Shaders</span>
+                      <span class="catalog__type">Шейдеры</span>
+                    </div>
+                    <div class="catalog__row">
+                      <span class="catalog__num">03</span>
+                      <span class="catalog__name">Just Enough Items</span>
+                      <span class="catalog__type">Интерфейс</span>
+                    </div>
+                    <div class="catalog__row">
+                      <span class="catalog__num">04</span>
+                      <span class="catalog__name">Fabric API</span>
+                      <span class="catalog__type">Библиотека</span>
+                    </div>
+                  </div>
+                  <div class="catalog__tabs">
+                    <span class="is-active">Моды</span>
+                    <span>Шейдеры</span>
+                    <span>Ресурспаки</span>
+                    <span>Модпаки</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02 / Builds -->
+            <article class="feature feature--builds" data-reveal>
+              <header class="feature__top">
+                <span class="feature__index">02</span>
+                <span class="feature__kicker">Builds &amp; loaders</span>
+                <span class="feature__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-builds" /></svg>
+                </span>
+              </header>
+
+              <div class="feature__main feature__main--stack">
+                <div class="builds" aria-hidden="true">
+                  <div class="build is-active">
+                    <span class="build__num">01</span>
+                    <span class="build__name">Vanilla+</span>
+                    <span class="build__ver">1.21.1</span>
+                    <span class="build__loader">Fabric</span>
+                    <svg class="icon icon--14"><use href="#i-arrow-right" /></svg>
+                  </div>
+                  <div class="build">
+                    <span class="build__num">02</span>
+                    <span class="build__name">Create &amp; Co</span>
+                    <span class="build__ver">1.20.1</span>
+                    <span class="build__loader">Quilt</span>
+                    <svg class="icon icon--14"><use href="#i-arrow-right" /></svg>
+                  </div>
+                  <div class="build">
+                    <span class="build__num">03</span>
+                    <span class="build__name">Skyblock</span>
+                    <span class="build__ver">1.21.1</span>
+                    <span class="build__loader">Vanilla</span>
+                    <svg class="icon icon--14"><use href="#i-arrow-right" /></svg>
+                  </div>
+                </div>
+
+                <div class="feature__copy">
+                  <h3 class="feature__title">Сборки</h3>
+                  <p class="feature__text">
+                    Отдельный профиль для каждого мира и настроения. Выбирайте версию Minecraft и
+                    загрузчик — остальное Lurus организует сам.
+                  </p>
+                  <ul class="tags" aria-label="Поддерживаемые загрузчики">
+                    <li>Fabric</li>
+                    <li>Quilt</li>
+                    <li>Vanilla</li>
+                    <li>Свои папки</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 / Java -->
+            <article class="feature feature--java" data-reveal>
+              <header class="feature__top">
+                <span class="feature__index">03</span>
+                <span class="feature__kicker">Java runtime</span>
+                <span class="feature__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-java" /></svg>
+                </span>
+              </header>
+
+              <div class="feature__main feature__main--stack">
+                <div class="java" aria-hidden="true">
+                  <div class="java__dial">
+                    <svg class="java__ring" viewBox="0 0 200 200">
+                      <circle class="java__ring-base" cx="100" cy="100" r="92" />
+                      <circle class="java__ring-track" cx="100" cy="100" r="80" />
+                      <circle class="java__ring-arc" cx="100" cy="100" r="80" />
+                    </svg>
+                    <span class="java__tick java__tick--a">8</span>
+                    <span class="java__tick java__tick--b">17</span>
+                    <span class="java__tick java__tick--c">21</span>
+                    <span class="java__tick java__tick--d">25</span>
+                    <div class="java__center">
+                      <span class="java__label">Java runtime</span>
+                      <strong class="java__value">21</strong>
+                      <span class="java__sub">Temurin · auto</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="feature__copy">
+                  <h3 class="feature__title">Java без возни</h3>
+                  <p class="feature__text">
+                    Lurus найдёт установленную Java или сам скачает нужную версию Temurin. Лаунчер
+                    подберёт её под сборку — вам не придётся ничего настраивать вручную.
+                  </p>
+                  <ul class="tags" aria-label="Java">
+                    <li>Eclipse Temurin</li>
+                    <li>Автовыбор</li>
+                    <li>Без прав администратора</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 / Auto-update -->
+            <article class="feature feature--updates" data-reveal>
+              <header class="feature__top">
+                <span class="feature__index">04</span>
+                <span class="feature__kicker">Auto-update</span>
+                <span class="feature__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-refresh" /></svg>
+                </span>
+              </header>
+
+              <div class="feature__main">
+                <div class="feature__copy">
+                  <h3 class="feature__title">Всегда<br /> актуально</h3>
+                  <p class="feature__text">
+                    Lurus сам проверяет новые версии на GitHub Releases и предлагает обновиться.
+                    Установщик скачивается и запускается в один клик — следить за релизами вручную
+                    не нужно.
+                  </p>
+                  <ul class="tags" aria-label="Обновления">
+                    <li>Автопроверка</li>
+                    <li>GitHub Releases</li>
+                    <li>В один клик</li>
+                  </ul>
+                </div>
+
+                <div class="update" aria-hidden="true">
+                  <div class="update__card">
+                    <div class="update__head">
+                      <span>Lurus Launcher</span>
+                      <span class="update__status"><i></i>Обновление</span>
+                    </div>
+                    <div class="update__mid">
+                      <span class="update__label">Загрузка</span>
+                      <strong class="update__pct">78<small>%</small></strong>
+                    </div>
+                    <div class="update__track"><span></span></div>
+                    <div class="update__steps">
+                      <span class="is-done"><svg class="icon icon--12"><use href="#i-check" /></svg>Проверка</span>
+                      <span class="is-active">Загрузка</span>
+                      <span>Готово</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="extras" data-reveal>
+            <div class="extras__head">
+              <span class="extras__title">И ещё</span>
+              <span class="extras__note">Small things, done well</span>
+            </div>
+            <ul class="extras__list">
+              <li class="extra">
+                <span class="extra__icon" aria-hidden="true"><svg class="icon"><use href="#i-user" /></svg></span>
+                <div class="extra__copy">
+                  <h3 class="extra__title">Аккаунты</h3>
+                  <p class="extra__text">Поддерживаются Microsoft, Ely.by и офлайн-профиль — выбирайте подходящий вариант.</p>
+                </div>
+              </li>
+              <li class="extra">
+                <span class="extra__icon" aria-hidden="true"><svg class="icon"><use href="#i-package" /></svg></span>
+                <div class="extra__copy">
+                  <h3 class="extra__title">Импорт и экспорт .mrpack</h3>
+                  <p class="extra__text">Готовый модпак импортируется как новая сборка, а свою можно экспортировать и передать друзьям.</p>
+                </div>
+              </li>
+              <li class="extra">
+                <span class="extra__icon" aria-hidden="true"><svg class="icon"><use href="#i-activity" /></svg></span>
+                <div class="extra__copy">
+                  <h3 class="extra__title">Диагностика вылетов</h3>
+                  <p class="extra__text">Понятная причина, подсказка и последние строки лога — их можно скопировать и приложить к обращению.</p>
+                </div>
+              </li>
+              <li class="extra">
+                <span class="extra__icon" aria-hidden="true"><svg class="icon"><use href="#i-bolt" /></svg></span>
+                <div class="extra__copy">
+                  <h3 class="extra__title">Быстрая загрузка</h3>
+                  <p class="extra__text">Файлы игры, библиотеки и моды загружаются параллельно — сборка готова быстрее.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ────────────────────────────────────────────────────────────────
+           INSIDE / REAL APP SCREENSHOTS
+           ──────────────────────────────────────────────────────────────── -->
+      <section class="inside" id="inside" aria-labelledby="inside-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="eyebrow__index">03</span>Inside</span>
+            <span class="section-head__note">Real interface — demo profile, no personal data</span>
+          </div>
+
+          <div class="inside__intro">
+            <h2 class="display inside__title" id="inside-title" data-reveal>
+              Не рендеры.<br /> <em>Настоящий Lurus.</em>
+            </h2>
+            <p class="inside__lede" data-reveal>
+              Несколько кадров интерфейса — ровно такого, каким вы его увидите после установки.
+              Всё снято на чистом изолированном профиле: только демонстрационная сборка, без
+              аккаунтов и личных данных.
+            </p>
+          </div>
+
+          <div class="inside__gallery">
+            <figure class="shot shot--catalog" data-reveal>
+              <div class="shot__frame">
+                <div class="shot__bar" aria-hidden="true">
+                  <span>Lurus Launcher — 1.2.0</span>
+                  <span>Каталог / контент</span>
+                </div>
+                <picture>
+                  <source srcset="assets/screens/app-catalog.webp" type="image/webp" />
+                  <img
+                    src="assets/screens/app-catalog.png"
+                    width="1214"
+                    height="632"
+                    alt="Каталог контента Lurus: поиск, вкладки модов, шейдеров, ресурспаков и сборок, карточки модов с кнопкой «Установить»."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <figcaption>
+                <span class="shot__index">Fig. 01</span>
+                <span>Каталог контента</span>
+                <span class="shot__note">моды · шейдеры · ресурспаки · модпаки</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot shot--home" data-reveal>
+              <div class="shot__frame">
+                <div class="shot__bar" aria-hidden="true">
+                  <span>Lurus Launcher — 1.2.0</span>
+                  <span>Главная</span>
+                </div>
+                <picture>
+                  <source srcset="assets/screens/app-home.webp" type="image/webp" />
+                  <img
+                    src="assets/screens/app-home.png"
+                    width="1280"
+                    height="820"
+                    alt="Главный экран Lurus Launcher: крупный заголовок «Добро пожаловать», кнопки «Играть» и «Каталог контента»."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <figcaption>
+                <span class="shot__index">Fig. 02</span>
+                <span>Главная</span>
+                <span class="shot__note">один экран — одно действие</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot shot--build" data-reveal>
+              <div class="shot__frame">
+                <div class="shot__bar" aria-hidden="true">
+                  <span>Lurus Launcher — 1.2.0</span>
+                  <span>Сборка / Vanilla+</span>
+                </div>
+                <picture>
+                  <source srcset="assets/screens/app-build.webp" type="image/webp" />
+                  <img
+                    src="assets/screens/app-build.png"
+                    width="1280"
+                    height="820"
+                    alt="Страница сборки Vanilla+: версия 1.21.8, загрузчик Fabric, Java 21, 4096 МБ памяти, вкладки модов, ресурспаков и миров."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <figcaption>
+                <span class="shot__index">Fig. 03</span>
+                <span>Сборка Vanilla+</span>
+                <span class="shot__note">1.21.8 · Fabric · Java 21</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p class="inside__foot" data-reveal>
+            <span class="dot" aria-hidden="true"></span>
+            <span>
+              Скриншоты сделаны в изолированном профиле Lurus Launcher 1.2.0. Использована
+              только демонстрационная сборка «Vanilla+»; личные данные и аккаунты не применялись.
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ────────────────────────────────────────────────────────────────
+           DOWNLOAD
+           ──────────────────────────────────────────────────────────────── -->
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="download__grid">
+          <div class="download__copy">
+            <div class="section-head section-head--flush" data-reveal>
+              <span class="eyebrow"><span class="eyebrow__index">04</span>Download</span>
+              <span class="section-head__note">Windows 10 / 11</span>
+            </div>
+            <h2 class="display download__title" id="download-title" data-reveal>
+              Пора <em>играть.</em>
+            </h2>
+            <p class="download__text" data-reveal>
+              Скачайте Lurus Launcher для Windows — и вернитесь к тому, зачем открывали лаунчер.
+              Java можно не готовить заранее: нужную версию Lurus скачает сам.
+            </p>
+            <div class="download__actions" data-reveal>
+              <a
+                class="button button--large button--hero"
+                href="https://github.com/maynes01/Lurus-Launcher-Releases/releases/download/v1.1.0/Lurus-Launcher-1.1.0-setup.exe"
+                data-download-link
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="button__label">Скачать для Windows <span class="button__ext">(.exe)</span></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              </a>
+              <a
+                class="text-link"
+                href="https://github.com/maynes01/Lurus-Launcher-Releases/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub Releases
+                <svg class="icon icon--12" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+              </a>
+            </div>
+            <p class="download__meta" data-release-meta>v1.1.0 · 117,7 МБ · Windows 10/11</p>
+            <p class="download__note" data-reveal>
+              <span class="download__note-label">Перед установкой</span>
+              Приложение не подписано цифровой подписью. При первом запуске SmartScreen может
+              показать предупреждение: нажмите «Подробнее» → «Выполнить в любом случае».
+              Скачивайте файлы только со страницы GitHub Releases.
+            </p>
+          </div>
+
+          <div class="download__art" aria-hidden="true">
+            <div class="download__art-rings">
+              <span class="download__ring download__ring--one"></span>
+              <span class="download__ring download__ring--two"></span>
+              <span class="download__cross download__cross--one"></span>
+              <span class="download__cross download__cross--two"></span>
+            </div>
+            <div class="download__art-meta">
+              <span>04 / Ready</span>
+              <span>Lurus Launcher</span>
+            </div>
+            <p class="download__art-quote">The quiet<br />before the game.</p>
+            <div class="download__art-word">Play<span>.</span></div>
+            <div class="download__art-ticker">
+              <div class="download__ticker-track">
+                <span>Lurus Launcher — Minecraft — Lurus Launcher — Minecraft — Lurus Launcher — Minecraft —&nbsp;</span>
+                <span>Lurus Launcher — Minecraft — Lurus Launcher — Minecraft — Lurus Launcher — Minecraft —&nbsp;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ──────────────────────────────────────────────────────────────────
+         CONTACT / FOOTER
+         ────────────────────────────────────────────────────────────────── -->
+    <footer class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="eyebrow__index">05</span>Contact</span>
+            <span class="section-head__note">Say hello — or report a bug</span>
+          </div>
+
+          <div class="contact__grid">
+            <h2 class="display contact__title" id="contact-title" data-reveal>
+              Есть вопрос?<br /> <em>Напишите.</em>
+            </h2>
+            <div class="contact__side" data-reveal>
+              <p class="contact__text">
+                Нашли баг, придумали идею или просто хотите сказать спасибо? Автор Lurus на связи в
+                GitHub.
+              </p>
+              <div class="contact__links">
+                <a
+                  class="contact__link"
+                  href="https://github.com/maynes01"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="contact__link-label">Автор</span>
+                  <span class="contact__link-value">@maynes01 <svg class="icon icon--14" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></span>
+                </a>
+                <a
+                  class="contact__link"
+                  href="https://github.com/maynes01/Lurus-Launcher-Releases/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="contact__link-label">Релизы</span>
+                  <span class="contact__link-value">GitHub Releases <svg class="icon icon--14" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></span>
+                </a>
+                <a
+                  class="contact__link"
+                  href="https://github.com/maynes01/Lurus-Launcher-Releases/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="contact__link-label">Обратная связь</span>
+                  <span class="contact__link-value">Issues <svg class="icon icon--14" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-wordmark" aria-hidden="true">Lurus</div>
+
+          <div class="footer-base">
+            <span class="footer-base__copy">© 2026 maynes01. Все права защищены.</span>
+            <p class="footer-base__legal">
+              Lurus Launcher не является официальным продуктом Minecraft. Не одобрен и не связан с
+              Mojang или Microsoft. Minecraft — товарный знак Mojang Studios.
+            </p>
+            <a class="footer-base__top" href="#top">
+              Наверх
+              <svg class="icon icon--14" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+            </a>
+          </div>
+        </div>
+    </footer>
+
+    <div class="page-grain" aria-hidden="true"></div>
+  </body>
+</html>
