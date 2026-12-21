@@ -1,17 +1,17 @@
 <div align="center">
-  <img src="docs/assets/og-image.jpg" alt="Lurus Launcher — Minecraft без лишнего шума" width="100%">
+  <img src="docs/og-image.jpg" alt="Lurus Launcher — Minecraft без лишнего шума" width="100%">
   <h1>Lurus Launcher</h1>
   <p><strong>Minecraft без лишнего шума.</strong></p>
   <p>Спокойный лаунчер для Minecraft на Windows: моды с Modrinth, изолированные сборки,<br>автоматическая Java и обновления — в одном месте.</p>
   <p>
     <img src="https://img.shields.io/badge/version-v1.1.0-0A0A0A?style=flat-square" alt="Версия 1.1.0">
     <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-2A2A2A?style=flat-square" alt="Windows 10 / 11">
-    <a href="https://maynes01.github.io/Lurus-Launcher-Releases/"><img src="https://img.shields.io/badge/website-live-0A0A0A?style=flat-square" alt="Сайт Lurus Launcher"></a>
+    <a href="https://maynes01.github.io/Lurus-Launcher/"><img src="https://img.shields.io/badge/website-live-0A0A0A?style=flat-square" alt="Сайт Lurus Launcher"></a>
   </p>
   <p>
-    <a href="https://github.com/maynes01/Lurus-Launcher-Releases/releases/latest"><strong>Скачать для Windows (.exe)</strong></a>
+    <a href="https://github.com/maynes01/Lurus-Launcher/releases/latest"><strong>Скачать для Windows (.exe)</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://maynes01.github.io/Lurus-Launcher-Releases/"><strong>Сайт</strong></a>
+    <a href="https://maynes01.github.io/Lurus-Launcher/"><strong>Сайт</strong></a>
     &nbsp;·&nbsp;
     <a href="#возможности">Возможности</a>
     &nbsp;·&nbsp;
@@ -29,7 +29,7 @@
 
 Создайте сборку, установите нужное и запускайте игру: остальное Lurus берёт на себя.
 
-**Сайт:** [maynes01.github.io/Lurus-Launcher-Releases](https://maynes01.github.io/Lurus-Launcher-Releases/) — тёмная редакционная страница с описанием возможностей и скриншотами интерфейса.
+**Сайт:** [maynes01.github.io/Lurus-Launcher](https://maynes01.github.io/Lurus-Launcher/) — тёмная редакционная страница с описанием возможностей и скриншотами интерфейса.
 
 ---
 
@@ -39,10 +39,10 @@
 
 | Файл | Что это | Размер |
 | :--- | :--- | ---: |
-| [**Lurus-Launcher-1.1.0-setup.exe**](https://github.com/maynes01/Lurus-Launcher-Releases/releases/download/v1.1.0/Lurus-Launcher-1.1.0-setup.exe) | Установщик для Windows 10 / 11 — рекомендуется | ≈ 118 МБ |
-| [**Lurus-Launcher.exe**](https://github.com/maynes01/Lurus-Launcher-Releases/releases/download/v1.1.0/Lurus-Launcher.exe) | Портативная версия — без установки | ≈ 107 МБ |
+| [**Lurus-Launcher-1.1.0-setup.exe**](https://github.com/maynes01/Lurus-Launcher/releases/download/v1.1.0/Lurus-Launcher-1.1.0-setup.exe) | Установщик для Windows 10 / 11 — рекомендуется | ≈ 118 МБ |
+| [**Lurus-Launcher.exe**](https://github.com/maynes01/Lurus-Launcher/releases/download/v1.1.0/Lurus-Launcher.exe) | Портативная версия — без установки | ≈ 107 МБ |
 
-[**Все релизы и история изменений →**](https://github.com/maynes01/Lurus-Launcher-Releases/releases)
+[**Все релизы и история изменений →**](https://github.com/maynes01/Lurus-Launcher/releases)
 
 > **Windows SmartScreen.** Приложение не подписано цифровой подписью. При первом запуске SmartScreen может показать предупреждение — нажмите **«Подробнее» → «Выполнить в любом случае»**. Скачивайте файлы только со страницы GitHub Releases.
 
@@ -120,7 +120,7 @@ Lurus-Launcher.exe
 
 ## Установка
 
-1. Скачайте [**Lurus-Launcher-1.1.0-setup.exe**](https://github.com/maynes01/Lurus-Launcher-Releases/releases/download/v1.1.0/Lurus-Launcher-1.1.0-setup.exe) со страницы релиза.
+1. Скачайте [**Lurus-Launcher-1.1.0-setup.exe**](https://github.com/maynes01/Lurus-Launcher/releases/download/v1.1.0/Lurus-Launcher-1.1.0-setup.exe) со страницы релиза.
 2. Запустите установщик и дождитесь завершения установки. При предупреждении SmartScreen нажмите **«Подробнее» → «Выполнить в любом случае»**.
 3. Создайте сборку или импортируйте `.mrpack`, выберите версию Minecraft и загрузчик.
 4. Войдите в аккаунт Microsoft или Ely.by либо выберите офлайн-профиль — и нажмите **«Играть»**.
@@ -138,7 +138,7 @@ Lurus-Launcher.exe
 
 ## Поддержка
 
-- **Нашли баг или есть идея?** Создайте обращение в [**Issues**](https://github.com/maynes01/Lurus-Launcher-Releases/issues).
+- **Нашли баг или есть идея?** Создайте обращение в [**Issues**](https://github.com/maynes01/Lurus-Launcher/issues).
 - **Discord:** [присоединиться к сообществу](https://discord.gg/qh2J6hjaqT).
 - **Автор:** [@maynes01](https://github.com/maynes01).
 

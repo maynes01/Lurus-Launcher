@@ -213,7 +213,7 @@
   /* ── Resolve the newest Windows installer from GitHub Releases ────────── */
   try {
     const LATEST_API =
-      'https://api.github.com/repos/maynes01/Lurus-Launcher-Releases/releases/latest';
+      'https://api.github.com/repos/maynes01/Lurus-Launcher/releases/latest';
     const CACHE_KEY = 'lurus-landing-release-v1';
     const CACHE_TTL = 30 * 60 * 1000;
     const downloadLinks = Array.from(document.querySelectorAll('[data-download-link]'));
@@ -229,7 +229,7 @@
           url.protocol === 'https:' &&
           url.hostname === 'github.com' &&
           url.pathname.startsWith(
-            '/maynes01/Lurus-Launcher-Releases/releases/download/',
+            '/maynes01/Lurus-Launcher/releases/download/',
           ) &&
           /\.exe$/i.test(url.pathname)
         );
