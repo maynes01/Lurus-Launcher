@@ -831,6 +831,30 @@ body {
   color: #aeaeae;
 }
 
+.download__beta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 53ch;
+  margin-top: 16px;
+  color: #b7b7b7;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.download__beta-tag {
+  flex: none;
+  margin-top: 1px;
+  padding: 4px 7px 3px;
+  border: 1px solid rgba(240, 240, 240, 0.5);
+  color: #f0f0f0;
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .download__note {
   border-left-color: #3c3c3c;
   color: #888888;

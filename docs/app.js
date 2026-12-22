@@ -210,16 +210,24 @@
     /* Purely decorative. */
   }
 
-  /* ── Resolve the newest Windows installer from GitHub Releases ────────── */
+  /* ── Resolve the latest Windows installer from GitHub Releases ────────── */
   try {
-    const LATEST_API =
-      'https://api.github.com/repos/maynes01/Lurus-Launcher/releases/latest';
-    const CACHE_KEY = 'lurus-landing-release-v1';
+    const RELEASES_API =
+      'https://api.github.com/repos/maynes01/Lurus-Launcher/releases?per_page=10';
+    const CACHE_KEY = 'lurus-landing-release-v3';
     const CACHE_TTL = 30 * 60 * 1000;
     const downloadLinks = Array.from(document.querySelectorAll('[data-download-link]'));
     const releaseMeta = Array.from(document.querySelectorAll('[data-release-meta]'));
     const validVersion = (tag) =>
-      typeof tag === 'string' && /^v?\d+(?:\.\d+){1,2}$/.test(tag);
+      typeof tag === 'string' &&
+      /^v?\d+(?:\.\d+){1,2}(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?$/.test(tag);
+    // v1.2.0-beta -> "v1.2.0 BETA"; stable tags keep a plain vX.Y.Z label.
+    const formatVersion = (tag) => {
+      const match = /^v?(\d+(?:\.\d+){1,2})(?:-([0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*))?$/.exec(tag);
+      if (!match) return tag;
+      if (!match[2]) return `v${match[1]}`;
+      return `v${match[1]} ${match[2].replace(/[.-]+/g, ' ').toUpperCase()}`;
+    };
 
     const isSafeInstallerUrl = (value) => {
       if (typeof value !== 'string') return false;
@@ -283,9 +291,9 @@
       }
     };
 
-    const applyRelease = (release) => {
+    const pickInstaller = (release) => {
       if (!release || !Array.isArray(release.assets) || !validVersion(release.tag_name)) {
-        return false;
+        return null;
       }
 
       const setups = release.assets.filter(
@@ -299,7 +307,11 @@
       // If a release ships several setups, prefer the native 64-bit one.
       const installer =
         setups.find((asset) => /x64|amd64/i.test(asset.name)) || setups[0];
+      return installer || null;
+    };
 
+    const applyRelease = (release) => {
+      const installer = pickInstaller(release);
       if (!installer) return false;
 
       for (const link of downloadLinks) {
@@ -307,12 +319,10 @@
         link.dataset.resolved = 'true';
       }
 
-      const details = [
-        release.tag_name.startsWith('v') ? release.tag_name : `v${release.tag_name}`,
-      ];
+      const details = [formatVersion(release.tag_name)];
       const size = megabytes(installer.size);
       if (size) details.push(size);
-      details.push('Windows 10/11');
+      details.push('Windows 10/11 · x64');
 
       for (const node of releaseMeta) {
         node.textContent = details.join(' · ');
@@ -331,7 +341,7 @@
       const timeout = window.setTimeout(() => controller.abort(), 6000);
 
       try {
-        const response = await fetch(LATEST_API, {
+        const response = await fetch(RELEASES_API, {
           headers: { Accept: 'application/vnd.github+json' },
           cache: 'no-store',
           credentials: 'omit',
@@ -339,9 +349,20 @@
         });
         if (!response.ok) return;
 
-        const release = await response.json();
-        if (applyRelease(release)) writeCache(release);
-        // On failure the static v1.1.0 link and cached/fallback metadata remain.
+        const payload = await response.json();
+        // The list endpoint includes beta releases as well (they are not marked
+        // as prerelease on GitHub). Pick the newest published release that has
+        // a valid Windows installer; drafts and asset-less releases are skipped.
+        const releases = Array.isArray(payload)
+          ? payload
+          : payload && Array.isArray(payload.assets)
+            ? [payload]
+            : [];
+        const latest = releases.find(
+          (release) => release && !release.draft && pickInstaller(release),
+        );
+        if (latest && applyRelease(latest)) writeCache(latest);
+        // On failure the static latest-release link and fallback metadata remain.
       } catch {
         // Offline, rate-limited, or blocked: keep the verified fallback or cache.
       } finally {
@@ -351,6 +372,6 @@
 
     loadLatestRelease();
   } catch {
-    /* Static fallback links already point at the verified installer. */
+    /* Static fallback links already point at the latest release on GitHub. */
   }
 })();
