@@ -214,17 +214,18 @@
   try {
     const RELEASES_API =
       'https://api.github.com/repos/maynes01/Lurus-Launcher/releases?per_page=10';
-    const CACHE_KEY = 'lurus-landing-release-v3';
+    const CACHE_KEY = 'lurus-landing-release-v5';
     const CACHE_TTL = 30 * 60 * 1000;
     const downloadLinks = Array.from(document.querySelectorAll('[data-download-link]'));
     const releaseMeta = Array.from(document.querySelectorAll('[data-release-meta]'));
     const validVersion = (tag) =>
       typeof tag === 'string' &&
       /^v?\d+(?:\.\d+){1,2}(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?$/.test(tag);
-    // v1.2.0-beta -> "v1.2.0 BETA"; stable tags keep a plain vX.Y.Z label.
+    // Display the named beta channel consistently with the desktop app.
     const formatVersion = (tag) => {
       const match = /^v?(\d+(?:\.\d+){1,2})(?:-([0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*))?$/.exec(tag);
       if (!match) return tag;
+      if (match[1] === '2.0.0' && match[2] === 'beta.1') return '2.0.0 beta-1';
       if (!match[2]) return `v${match[1]}`;
       return `v${match[1]} ${match[2].replace(/[.-]+/g, ' ').toUpperCase()}`;
     };
@@ -292,22 +293,22 @@
     };
 
     const pickInstaller = (release) => {
-      if (!release || !Array.isArray(release.assets) || !validVersion(release.tag_name)) {
+      if (!release || release.draft || !Array.isArray(release.assets) || !validVersion(release.tag_name)) {
         return null;
       }
 
+      const version = release.tag_name.replace(/^v/, '');
+      if (!/^[1-9]\d*\.\d+\.\d+(?:-beta\.[1-9]\d*)?$/.test(version) || Number(version.split('.')[0]) < 2) return null;
+      const filename = 'Lurus-Setup-' + version + '-x64.exe';
       const setups = release.assets.filter(
         (asset) =>
           asset &&
           typeof asset.name === 'string' &&
           typeof asset.browser_download_url === 'string' &&
-          /setup.*\.exe$/i.test(asset.name) &&
+          asset.name === filename && asset.browser_download_url.endsWith('/' + release.tag_name + '/' + filename) &&
           isSafeInstallerUrl(asset.browser_download_url),
       );
-      // If a release ships several setups, prefer the native 64-bit one.
-      const installer =
-        setups.find((asset) => /x64|amd64/i.test(asset.name)) || setups[0];
-      return installer || null;
+      return setups[0] || null;
     };
 
     const applyRelease = (release) => {
@@ -319,6 +320,8 @@
         link.dataset.resolved = 'true';
       }
 
+      const sums = document.getElementById('checksums-link');
+      if (sums) sums.href = new URL('SHA256SUMS.txt', installer.browser_download_url).href;
       const details = [formatVersion(release.tag_name)];
       const size = megabytes(installer.size);
       if (size) details.push(size);
@@ -350,9 +353,7 @@
         if (!response.ok) return;
 
         const payload = await response.json();
-        // The list endpoint includes beta releases as well (they are not marked
-        // as prerelease on GitHub). Pick the newest published release that has
-        // a valid Windows installer; drafts and asset-less releases are skipped.
+        // The list includes published prereleases. Skip drafts and releases without a compatible setup.
         const releases = Array.isArray(payload)
           ? payload
           : payload && Array.isArray(payload.assets)
@@ -372,6 +373,6 @@
 
     loadLatestRelease();
   } catch {
-    /* Static fallback links already point at the latest release on GitHub. */
+    /* The HTML includes direct download links for the featured version. */
   }
 })();
