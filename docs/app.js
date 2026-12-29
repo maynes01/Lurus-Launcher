@@ -214,17 +214,18 @@
   try {
     const RELEASES_API =
       'https://api.github.com/repos/maynes01/Lurus-Launcher/releases?per_page=10';
-    const CACHE_KEY = 'lurus-landing-release-v5';
+    const CACHE_KEY = 'lurus-landing-release-v6';
     const CACHE_TTL = 30 * 60 * 1000;
     const downloadLinks = Array.from(document.querySelectorAll('[data-download-link]'));
     const releaseMeta = Array.from(document.querySelectorAll('[data-release-meta]'));
     const validVersion = (tag) =>
       typeof tag === 'string' &&
       /^v?\d+(?:\.\d+){1,2}(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?$/.test(tag);
-    // Display the named beta channel consistently with the desktop app.
+    // Keep the public beta label visible for the numeric in-app update.
     const formatVersion = (tag) => {
       const match = /^v?(\d+(?:\.\d+){1,2})(?:-([0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*))?$/.exec(tag);
       if (!match) return tag;
+      if (match[1] === '2.0.1' && !match[2]) return '2.0.0 beta-1 · сборка 2.0.1';
       if (match[1] === '2.0.0' && match[2] === 'beta.1') return '2.0.0 beta-1';
       if (!match[2]) return `v${match[1]}`;
       return `v${match[1]} ${match[2].replace(/[.-]+/g, ' ').toUpperCase()}`;
