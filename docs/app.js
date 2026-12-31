@@ -35,12 +35,20 @@ function random() {
   seed = seed * 16807 % 2147483647;
   return seed / 2147483647;
 }
+const snow = document.createDocumentFragment();
 for (let i=0; i<108; i++) {
-  const star = document.createElement('i');
+  const flake = document.createElement('i');
   const size = 1 + random() ** 3 * 3;
-  star.style.cssText = `width:${size}px;height:${size}px;left:${random()*100}%;top:${random()*100}%;opacity:${random()*.55+.08}`;
-  $('.sky').append(star);
+  const x = random() * 100;
+  const phase = random();
+  const opacity = random() * .55 + .12;
+  const duration = 22 - size * 3 + (i % 5);
+  flake.style.cssText = `width:${size}px;height:${size}px;left:${x}%;opacity:${opacity};
+    --phase:${phase * 100}%;--drift:${Math.sin(i * 2.4) * 46}px;
+    animation-duration:${duration}s;animation-delay:${-phase * duration}s`;
+  snow.append(flake);
 }
+$('.sky').append(snow);
 
 const ctx = $('canvas').getContext('2d');
 ctx.scale(2,2);

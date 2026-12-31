@@ -25,7 +25,14 @@ nav a:hover,footer a:hover{color:var(--fg);text-decoration:underline;text-underl
 .hero{position:relative;isolation:isolate;overflow:hidden;height:clamp(690px,100svh,1170px);border-bottom:1px solid var(--line);text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;padding-top:68px}
 .hero:before,.sky,.markers{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 .hero:before{background:radial-gradient(circle,currentColor .9px,transparent 1.3px) center/8px 8px;opacity:.16;mask-image:radial-gradient(ellipse 52% 43% at 5% 39%,black,transparent 74%),radial-gradient(ellipse 52% 50% at 92% 52%,black,transparent 75%)}
-.sky i{position:absolute;background:currentColor;border-radius:50%}
+.sky{container-type:size;overflow:hidden}
+.sky i{position:absolute;top:-5px;background:currentColor;border-radius:50%;animation:snowfall linear infinite}
+@keyframes snowfall{
+  from{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(var(--drift),calc(50cqh + 5px),0)}
+  to{transform:translate3d(0,calc(100cqh + 10px),0)}
+}
+@media(prefers-reduced-motion:reduce){.sky i{animation:none;top:var(--phase)}}
 canvas{display:block;width:min(92vw,68svh,720px);max-height:47%;object-fit:contain;animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .light canvas{filter:invert(1)}
