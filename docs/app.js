@@ -112,7 +112,7 @@ async function refreshRelease() {
     const name='Lurus-Setup-'+tag.slice(1)+'-x64.exe';
     const has=file=>release.assets.some(asset=>asset.name===file);
     if(!has(name) || !has('SHA256SUMS.txt')) continue;
-    if(tag.localeCompare('v2.0.1','en',{numeric:true})<=0) return;
+    if(tag.localeCompare('v2.0.3','en',{numeric:true})<=0) return;
     const base=repo+'download/'+tag+'/';
     document.querySelectorAll('.download').forEach(link=>link.href=base+name);
     $('#version').textContent=name;
