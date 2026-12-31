@@ -1,379 +1,152 @@
-/* Lurus Launcher landing — progressive enhancement only. */
-(() => {
-  'use strict';
-
-  const doc = document.documentElement;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  /* ── Scroll reveal ────────────────────────────────────────────────────── */
-  const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
-  const revealInView = () => {
-    for (const node of revealNodes) {
-      node.classList.add('is-visible');
-    }
+const $ = selector => document.querySelector(selector);
+const menu = $('#menu');
+function toggleMenu(open) {
+  $('#links').classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+}
+menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') toggleMenu(false);
+});
+function setLight(light) {
+  document.body.classList.toggle('light', light);
+  $('#theme').setAttribute('aria-pressed', light);
+}
+try { setLight(localStorage.lurusTheme === 'light'); } catch {}
+$('#theme').onclick = () => {
+  setLight(!document.body.classList.contains('light'));
+  try { localStorage.lurusTheme = document.body.classList.contains('light') ? 'light' : 'dark'; } catch {}
+};
+for (const tab of document.querySelectorAll('[data-screen]')) {
+  tab.onclick = () => {
+    $('.tabs [aria-pressed=true]').setAttribute('aria-pressed', false);
+    tab.setAttribute('aria-pressed', true);
+    $('#screen').src = 'assets/screens/lurus-' + tab.dataset.screen + '.png';
+    $('#screen').alt = 'Lurus Launcher — ' + tab.textContent;
   };
+}
 
-  // Arm the reveal styles only when this script is actually running.
-  doc.classList.add('js');
+// A fixed seed keeps the silhouette and pixel texture stable on reload.
+let seed = 391;
+function random() {
+  seed = seed * 16807 % 2147483647;
+  return seed / 2147483647;
+}
+for (let i=0; i<108; i++) {
+  const star = document.createElement('i');
+  const size = 1 + random() ** 3 * 3;
+  star.style.cssText = `width:${size}px;height:${size}px;left:${random()*100}%;top:${random()*100}%;opacity:${random()*.55+.08}`;
+  $('.sky').append(star);
+}
 
-  if ('IntersectionObserver' in window && !reduceMotion.matches) {
-    // Small stagger for paired cards.
-    document.querySelectorAll('.features > .feature').forEach((node, index) => {
-      node.style.setProperty('--delay', `${(index % 2) * 90}ms`);
-    });
-    document.querySelectorAll('.extras__list > .extra').forEach((node, index) => {
-      node.style.setProperty('--delay', `${(index % 2) * 70}ms`);
-    });
+const ctx = $('canvas').getContext('2d');
+ctx.scale(2,2);
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillStyle = '#fff';
+function digit(x,y,alpha,size) {
+  ctx.globalAlpha = Math.min(1,alpha);
+  ctx.font = 'bold ' + size + 'px monospace';
+  ctx.fillText(Math.floor(random()*10),x,y);
+}
 
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+// Project the three visible faces of a grass block into a grid of digits.
+function block(cx,top,r,n) {
+  const step = r/n;
+  const depth = r*.43;
+  const height = r*1.04;
+  for(let face=0;face<3;face++) {
+    const texture = Array.from({length:256},()=>random());
+    const fringe = Array.from({length:16},()=>2+Math.floor(random()*4));
+    for(let i=0;i<n;i++) {
+      for(let j=0;j<n;j++) {
+        const u=(i+.5)/n, v=(j+.5)/n;
+        const col=Math.floor(u*16), row=Math.floor(v*16);
+        const t=texture[row*16+col];
+        const grass=row<fringe[col];
+        let light=face===0 ? .45+t*.55 : (grass?.48:.12)+t**2*.57;
+        if(face===2) light*=.55;
+        if(i===0 || j===0 || (face===0 && (i===n-1 || j===n-1))) light=.98;
+        const x=cx + (face===0 ? u-v : face===1 ? -u : u)*r;
+        const y=top + (face===0 ? (u+v)*depth : (2-u)*depth+v*height);
+        digit(x,y,light*(.4+random()*.85),step*(face===0?1.26:1.55));
+        if(face && j===n-1 && n>12) {
+          const trail=random()**3*12+1;
+          for(let k=1;k<trail;k++)
+            digit(x,y+k*step,.34*(1-k/trail)*random(),step*1.3);
         }
-      },
-      { rootMargin: '0px 0px -7% 0px', threshold: 0.08 },
-    );
-
-    for (const node of revealNodes) {
-      revealObserver.observe(node);
-    }
-
-    // A very conservative safety net: if the observer never fires (odd embedded
-    // webviews, print-to-PDF, restored tab), everything still becomes visible.
-    window.setTimeout(revealInView, 6000);
-  } else {
-    revealInView();
-  }
-
-  /* ── Mobile menu ──────────────────────────────────────────────────────── */
-  try {
-    const menuButton = document.querySelector('.menu-toggle');
-    const menu = document.getElementById('mobile-menu');
-    const desktopQuery = window.matchMedia('(min-width: 1101px)');
-
-    if (menuButton && menu) {
-      const label = menuButton.querySelector('.menu-toggle__label');
-      let isOpen = false;
-
-      const setOpen = (next, { restoreFocus = false } = {}) => {
-        if (next === isOpen) return;
-        isOpen = next;
-        menu.hidden = !isOpen;
-        menuButton.setAttribute('aria-expanded', String(isOpen));
-        menuButton.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
-        if (label) label.textContent = isOpen ? 'Закрыть' : 'Меню';
-        document.body.classList.toggle('menu-open', isOpen);
-
-        if (isOpen) {
-          const firstLink = menu.querySelector('a[href]');
-          if (firstLink) firstLink.focus({ preventScroll: true });
-        } else if (restoreFocus) {
-          menuButton.focus({ preventScroll: true });
-        }
-      };
-
-      menuButton.addEventListener('click', () => setOpen(!isOpen));
-
-      menu.addEventListener('click', (event) => {
-        const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-        if (link) setOpen(false);
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && isOpen) {
-          event.preventDefault();
-          setOpen(false, { restoreFocus: true });
-        }
-      });
-
-      const handleDesktop = (event) => {
-        if (event.matches && isOpen) setOpen(false);
-      };
-
-      if (typeof desktopQuery.addEventListener === 'function') {
-        desktopQuery.addEventListener('change', handleDesktop);
-      } else if (typeof desktopQuery.addListener === 'function') {
-        desktopQuery.addListener(handleDesktop);
       }
     }
-  } catch {
-    /* Menu stays usable through the header CTA even if this optional layer fails. */
   }
+}
+block(330,18,190,32);
+block(100,127,27,6);
+block(560,222,34,7);
+block(183,312,17,4);
+block(513,62,14,4);
+for(let i=0;i<180;i++){
+  const angle=random()*Math.PI*2;
+  const distance=205+random()*100;
+  digit(330+Math.cos(angle)*distance,202+Math.sin(angle)*distance*.68,random()**2*.55,4+random()*6);
+}
 
-  /* ── Active navigation item ───────────────────────────────────────────── */
-  try {
-    const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
-    const markers = navLinks
-      .map((link) => {
-        const id = (link.getAttribute('href') || '').replace(/^#/, '');
-        const el = id ? document.getElementById(id) : null;
-        return el ? { id, el, link } : null;
-      })
-      .filter(Boolean);
-
-    let navFrame = 0;
-
-    const updateNav = () => {
-      navFrame = 0;
-      const header = document.querySelector('.site-header');
-      const headerHeight = header ? header.getBoundingClientRect().height : 76;
-      const markerLine = window.scrollY + headerHeight + window.innerHeight * 0.36;
-      let activeId = '';
-
-      for (const marker of markers) {
-        if (marker.el.getBoundingClientRect().top + window.scrollY <= markerLine) {
-          activeId = marker.id;
-        }
-      }
-
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
-      if (atBottom && markers.length) activeId = markers[markers.length - 1].id;
-
-      for (const link of navLinks) {
-        const active = link.getAttribute('href') === `#${activeId}`;
-        link.classList.toggle('is-active', active);
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    };
-
-    const requestNavUpdate = () => {
-      if (!navFrame) navFrame = window.requestAnimationFrame(updateNav);
-    };
-
-    updateNav();
-    window.addEventListener('scroll', requestNavUpdate, { passive: true });
-    window.addEventListener('resize', requestNavUpdate);
-  } catch {
-    /* Navigation still works without the active-state decoration. */
+// Keep the bundled release available when GitHub is unreachable.
+async function refreshRelease() {
+  const repo='https://github.com/maynes01/Lurus-Launcher/releases/';
+  const response=await fetch('https://api.github.com/repos/maynes01/Lurus-Launcher/releases?per_page=10');
+  if(!response.ok) return;
+  for(const release of await response.json()){
+    const tag=release.tag_name;
+    if(release.draft || release.prerelease || !/^v\d+\.\d+\.\d+$/.test(tag)) continue;
+    const name='Lurus-Setup-'+tag.slice(1)+'-x64.exe';
+    const has=file=>release.assets.some(asset=>asset.name===file);
+    if(!has(name) || !has('SHA256SUMS.txt')) continue;
+    if(tag.localeCompare('v2.0.1','en',{numeric:true})<=0) return;
+    const base=repo+'download/'+tag+'/';
+    document.querySelectorAll('.download').forEach(link=>link.href=base+name);
+    $('#version').textContent=name;
+    $('#version').href=repo+'tag/'+tag;
+    $('#checksum').href=base+'SHA256SUMS.txt';
+    return;
   }
+}
+refreshRelease().catch(()=>{});
 
-  /* ── Subtle pointer parallax for the hero sculpture ───────────────────── */
-  try {
-    const hero = document.querySelector('.hero');
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    if (hero && finePointer.matches) {
-      let rafId = 0;
-      let pointerX = 0;
-      let pointerY = 0;
-
-      const paintParallax = () => {
-        rafId = 0;
-        hero.style.setProperty('--obj-x', `${(-pointerX * 10).toFixed(2)}px`);
-        hero.style.setProperty('--obj-y', `${(-pointerY * 8).toFixed(2)}px`);
-        hero.style.setProperty('--orb-x', `${(pointerX * 6).toFixed(2)}px`);
-        hero.style.setProperty('--orb-y', `${(pointerY * 5).toFixed(2)}px`);
-      };
-
-      const scheduleParallax = () => {
-        if (reduceMotion.matches) {
-          hero.style.removeProperty('--obj-x');
-          hero.style.removeProperty('--obj-y');
-          hero.style.removeProperty('--orb-x');
-          hero.style.removeProperty('--orb-y');
-          return;
-        }
-        if (!rafId) rafId = window.requestAnimationFrame(paintParallax);
-      };
-
-      hero.addEventListener(
-        'pointermove',
-        (event) => {
-          if (event.pointerType === 'touch') return;
-          const rect = hero.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          pointerX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
-          pointerY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
-          scheduleParallax();
-        },
-        { passive: true },
-      );
-
-      hero.addEventListener('pointerleave', () => {
-        pointerX = 0;
-        pointerY = 0;
-        scheduleParallax();
-      });
-
-      if (typeof reduceMotion.addEventListener === 'function') {
-        reduceMotion.addEventListener('change', scheduleParallax);
-      } else if (typeof reduceMotion.addListener === 'function') {
-        reduceMotion.addListener(scheduleParallax);
+const search = $('#search');
+const topics = [...document.querySelectorAll('.topics button')];
+const groups = [...document.querySelectorAll('#answers > div')];
+let selected = 0;
+const normalize = value => value.toLowerCase().replaceAll('ё', 'е').replace(/[\s–—-]+/g, '');
+function filterQuestions() {
+  const query = normalize(search.value);
+  const matches = [];
+  groups.forEach((group, index) => {
+    topics[index].setAttribute('aria-pressed', !query && index === selected);
+    let count = 0;
+    for (const item of group.querySelectorAll('details')) {
+      item.hidden = query ? !normalize(item.textContent).includes(query) : index !== selected;
+      item.open = false;
+      if (!item.hidden) {
+        count++;
+        matches.push(item);
       }
     }
-  } catch {
-    /* Purely decorative. */
-  }
+    group.hidden = !count;
+  });
+  if (matches.length === 1) matches[0].open = true;
+  $('#status').textContent = query ? 'Найдено ответов — ' + matches.length : '';
+  $('#missing').hidden = matches.length > 0;
+}
+topics.forEach((button, index) => {
+  button.onclick = () => {
+    selected = index;
+    search.value = '';
+    filterQuestions();
+  };
+});
+search.addEventListener('input', filterQuestions);
+filterQuestions();
 
-  /* ── Resolve the latest Windows installer from GitHub Releases ────────── */
-  try {
-    const RELEASES_API =
-      'https://api.github.com/repos/maynes01/Lurus-Launcher/releases?per_page=10';
-    const CACHE_KEY = 'lurus-landing-release-v6';
-    const CACHE_TTL = 30 * 60 * 1000;
-    const downloadLinks = Array.from(document.querySelectorAll('[data-download-link]'));
-    const releaseMeta = Array.from(document.querySelectorAll('[data-release-meta]'));
-    const validVersion = (tag) =>
-      typeof tag === 'string' &&
-      /^v?\d+(?:\.\d+){1,2}(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?$/.test(tag);
-    // Keep the public beta label visible for the numeric in-app update.
-    const formatVersion = (tag) => {
-      const match = /^v?(\d+(?:\.\d+){1,2})(?:-([0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*))?$/.exec(tag);
-      if (!match) return tag;
-      if (match[1] === '2.0.1' && !match[2]) return '2.0.0 beta-1 · сборка 2.0.1';
-      if (match[1] === '2.0.0' && match[2] === 'beta.1') return '2.0.0 beta-1';
-      if (!match[2]) return `v${match[1]}`;
-      return `v${match[1]} ${match[2].replace(/[.-]+/g, ' ').toUpperCase()}`;
-    };
-
-    const isSafeInstallerUrl = (value) => {
-      if (typeof value !== 'string') return false;
-      try {
-        const url = new URL(value);
-        return (
-          url.protocol === 'https:' &&
-          url.hostname === 'github.com' &&
-          url.pathname.startsWith(
-            '/maynes01/Lurus-Launcher/releases/download/',
-          ) &&
-          /\.exe$/i.test(url.pathname)
-        );
-      } catch {
-        return false;
-      }
-    };
-
-    const megabytes = (bytes) => {
-      if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return '';
-      try {
-        return `${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(
-          bytes / 1048576,
-        )} МБ`;
-      } catch {
-        return `${Math.round(bytes / 1048576)} МБ`;
-      }
-    };
-
-    const readCache = () => {
-      try {
-        const raw = window.sessionStorage.getItem(CACHE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed.savedAt !== 'number' || !parsed.release) return null;
-        return parsed;
-      } catch {
-        return null;
-      }
-    };
-
-    const writeCache = (release) => {
-      try {
-        window.sessionStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({
-            savedAt: Date.now(),
-            release: {
-              tag_name: release.tag_name,
-              html_url: release.html_url,
-              assets: release.assets.map((asset) => ({
-                name: asset.name,
-                browser_download_url: asset.browser_download_url,
-                size: asset.size,
-              })),
-            },
-          }),
-        );
-      } catch {
-        // Storage can be unavailable (private mode, quota). The page still works.
-      }
-    };
-
-    const pickInstaller = (release) => {
-      if (!release || release.draft || !Array.isArray(release.assets) || !validVersion(release.tag_name)) {
-        return null;
-      }
-
-      const version = release.tag_name.replace(/^v/, '');
-      if (!/^[1-9]\d*\.\d+\.\d+(?:-beta\.[1-9]\d*)?$/.test(version) || Number(version.split('.')[0]) < 2) return null;
-      const filename = 'Lurus-Setup-' + version + '-x64.exe';
-      const setups = release.assets.filter(
-        (asset) =>
-          asset &&
-          typeof asset.name === 'string' &&
-          typeof asset.browser_download_url === 'string' &&
-          asset.name === filename && asset.browser_download_url.endsWith('/' + release.tag_name + '/' + filename) &&
-          isSafeInstallerUrl(asset.browser_download_url),
-      );
-      return setups[0] || null;
-    };
-
-    const applyRelease = (release) => {
-      const installer = pickInstaller(release);
-      if (!installer) return false;
-
-      for (const link of downloadLinks) {
-        link.href = installer.browser_download_url;
-        link.dataset.resolved = 'true';
-      }
-
-      const sums = document.getElementById('checksums-link');
-      if (sums) sums.href = new URL('SHA256SUMS.txt', installer.browser_download_url).href;
-      const details = [formatVersion(release.tag_name)];
-      const size = megabytes(installer.size);
-      if (size) details.push(size);
-      details.push('Windows 10/11 · x64');
-
-      for (const node of releaseMeta) {
-        node.textContent = details.join(' · ');
-      }
-      return true;
-    };
-
-    const loadLatestRelease = async () => {
-      if (typeof window.fetch !== 'function') return;
-
-      const cached = readCache();
-      const cacheUsable = cached && applyRelease(cached.release);
-      if (cacheUsable && Date.now() - cached.savedAt < CACHE_TTL) return;
-
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 6000);
-
-      try {
-        const response = await fetch(RELEASES_API, {
-          headers: { Accept: 'application/vnd.github+json' },
-          cache: 'no-store',
-          credentials: 'omit',
-          signal: controller.signal,
-        });
-        if (!response.ok) return;
-
-        const payload = await response.json();
-        // The list includes published prereleases. Skip drafts and releases without a compatible setup.
-        const releases = Array.isArray(payload)
-          ? payload
-          : payload && Array.isArray(payload.assets)
-            ? [payload]
-            : [];
-        const latest = releases.find(
-          (release) => release && !release.draft && pickInstaller(release),
-        );
-        if (latest && applyRelease(latest)) writeCache(latest);
-        // On failure the static latest-release link and fallback metadata remain.
-      } catch {
-        // Offline, rate-limited, or blocked: keep the verified fallback or cache.
-      } finally {
-        window.clearTimeout(timeout);
-      }
-    };
-
-    loadLatestRelease();
-  } catch {
-    /* The HTML includes direct download links for the featured version. */
-  }
-})();
