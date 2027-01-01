@@ -6,8 +6,8 @@
 <title>Lurus Launcher 2.0 — Minecraft Java Edition для Windows</title>
 <meta name="description" content="Скачайте Lurus Launcher для Windows 10 и 11. Собирайте модпаки, переключайте версии Minecraft Java и управляйте профилями.">
 <link rel="icon" href="assets/lurus-icon-64.png">
-<link rel="stylesheet" href="styles.css?v=snow1">
-<script defer src="app.js?v=203"></script>
+<link rel="stylesheet" href="styles.css?v=motion1">
+<script defer src="app.js?v=motion1"></script>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -18,6 +18,7 @@
 <a class="brand" href="#top"><svg><use href="#mark"/></svg>LURUS<span>.LAUNCHER</span></a>
 <nav id="links"><a href="#features">Возможности</a><a href="#design">Интерфейс</a><a href="#install">Установка</a><a href="#faq">FAQ</a></nav>
 <div class="tools">
+<button id="motion" aria-label="Приостановить анимацию" title="Приостановить анимацию"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/><path d="M6 4l13 8-13 8z" fill="currentColor"/></svg></button>
 <button id="theme" aria-label="Светлая тема" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
 <a class="cream download" href="https://github.com/maynes01/Lurus-Launcher/releases/download/v2.0.3/Lurus-Setup-2.0.3-x64.exe"><svg><use href="#down"/></svg>Скачать</a>
 <button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
@@ -26,12 +27,10 @@
 <main>
 <section class="hero">
 <div class="sky" aria-hidden="true"></div>
-<canvas width="1320" height="900" aria-hidden="true"></canvas>
-<div class="markers" aria-hidden="true">
-<span><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Сборки</span>
-<span><svg viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10"/></svg>Моды</span>
-<span><svg viewBox="0 0 24 24"><path d="m12 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM20 2v4m-2-2h4"/></svg>Шейдеры</span>
-<span><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4"/><circle cx="15" cy="9" r="1"/></svg>Ресурспаки</span>
+<div class="art" aria-hidden="true">
+<canvas width="1320" height="900"></canvas>
+<div class="rail left"><div>Сборки <b>✦</b> Fabric <b>✦</b> Моды <b>✦</b> Forge <b>✦</b></div></div>
+<div class="rail right"><div>Шейдеры <b>✦</b> Modrinth <b>✦</b> Ресурспаки <b>✦</b></div></div>
 </div>
 <div class="intro">
 <h1>Lurus Launcher</h1>
@@ -45,9 +44,9 @@
 </section>
 <section class="wrap" id="features"><h2>Возможности</h2>
 <div class="grid">
-<article><small>01 / Сборки</small><h3>Отдельные миры</h3><p>Создайте сборку для сервера и ещё одну для одиночной игры. У каждой свои моды и настройки.</p></article>
-<article><small>02 / Каталог</small><h3>Моды из Modrinth</h3><p>Выберите версию игры и загрузчик, чтобы найти совместимые моды, шейдеры и ресурспаки.</p></article>
-<article><small>03 / Запуск</small><h3>Подбор Java</h3><p>При первом запуске Lurus загрузит подходящую Java, библиотеки и файлы игры.</p></article>
+<article><svg class="diagram" aria-hidden="true" viewBox="0 0 96 66"><path class="layer" d="M12 43l36-18 36 18-36 18z"/><path class="layer" d="M12 33l36-18 36 18-36 18z"/><path class="layer" d="M12 23L48 5l36 18-36 18z"/><path class="trace" d="M12 23l36 18 36-18"/></svg><small>01 / Сборки</small><h3>Отдельные миры</h3><p>Создайте сборку для сервера и ещё одну для одиночной игры. У каждой свои моды и настройки.</p></article>
+<article><svg class="diagram" aria-hidden="true" viewBox="0 0 96 66"><path d="M5 10h14l22 23h21l16-16h12M5 56h14l22-23M62 33l16 16h12M5 33h36"/><path class="trace" d="M5 10h14l22 23h21l16 16h12"/><path class="trace" d="M5 56h14l22-23h21l16-16h12"/><circle cx="51" cy="33" r="10"/><path d="M46 33h10m-5-5v10" stroke="currentColor"/></svg><small>02 / Каталог</small><h3>Моды из Modrinth</h3><p>Выберите версию игры и загрузчик, чтобы найти совместимые моды, шейдеры и ресурспаки.</p></article>
+<article><svg class="diagram" aria-hidden="true" viewBox="0 0 96 66"><g class="bars"><path d="M8 28v8" style="animation-delay:-0.00s"/><path d="M16 24v16" style="animation-delay:-0.37s"/><path d="M24 17v30" style="animation-delay:-0.74s"/><path d="M32 21v22" style="animation-delay:-1.11s"/><path d="M40 10v44" style="animation-delay:-1.48s"/><path d="M48 4v56" style="animation-delay:-1.85s"/><path d="M56 16v32" style="animation-delay:-2.22s"/><path d="M64 12v40" style="animation-delay:-2.59s"/><path d="M72 21v22" style="animation-delay:-2.96s"/><path d="M80 25v14" style="animation-delay:-3.33s"/><path d="M88 29v6" style="animation-delay:-3.70s"/></g></svg><small>03 / Запуск</small><h3>Подбор Java</h3><p>При первом запуске Lurus загрузит подходящую Java, библиотеки и файлы игры.</p></article>
 </div></section>
 <section class="wrap" id="design"><h2>Интерфейс лаунчера</h2>
 <div class="tabs"><button data-screen="home" aria-pressed="true">Главная</button><button data-screen="build" aria-pressed="false">Сборки</button><button data-screen="catalog" aria-pressed="false">Каталог</button></div>

@@ -23,7 +23,7 @@ nav a:hover,footer a:hover{color:var(--fg);text-decoration:underline;text-underl
 .cream{background:var(--cta);color:var(--ink);width:fit-content}
 .cream:hover{background:var(--fg)}
 .hero{position:relative;isolation:isolate;overflow:hidden;height:clamp(690px,100svh,1170px);border-bottom:1px solid var(--line);text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;padding-top:68px}
-.hero:before,.sky,.markers{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.hero:before,.sky{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 .hero:before{background:radial-gradient(circle,currentColor .9px,transparent 1.3px) center/8px 8px;opacity:.16;mask-image:radial-gradient(ellipse 52% 43% at 5% 39%,black,transparent 74%),radial-gradient(ellipse 52% 50% at 92% 52%,black,transparent 75%)}
 .sky{container-type:size;overflow:hidden}
 .sky i{position:absolute;top:-5px;background:currentColor;border-radius:50%;animation:snowfall linear infinite}
@@ -32,25 +32,14 @@ nav a:hover,footer a:hover{color:var(--fg);text-decoration:underline;text-underl
   50%{transform:translate3d(var(--drift),calc(50cqh + 5px),0)}
   to{transform:translate3d(0,calc(100cqh + 10px),0)}
 }
-@media(prefers-reduced-motion:reduce){.sky i{animation:none;top:var(--phase)}}
-canvas{display:block;width:min(92vw,68svh,720px);max-height:47%;object-fit:contain;animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
+.art{width:min(92vw,68svh,720px);height:min(62.73vw,46.36svh,491px);max-height:47%;position:relative;pointer-events:none}
+canvas{display:block;width:100%;height:100%;object-fit:contain}
 .light canvas{filter:invert(1)}
 h1,h2,h3{font:600 clamp(38px,min(3.9vw,5.9svh),72px)/1.12 unbounded,sans-serif;letter-spacing:-.035em;margin:0}
 p{color:var(--dim);line-height:1.65}
 h1{font-size:clamp(44px,min(5.5vw,8svh),94px)}
 .intro p{font-size:clamp(16px,1.3vw,20px);margin:14px auto 26px;text-wrap:balance}
 .intro small{margin:16px 0 0;font-size:12px}
-.markers{width:min(92vw,68svh,720px);height:min(62.73vw,46.36svh,491px);margin:auto;bottom:clamp(145px,22svh,240px);font:500 13px inter;color:var(--dim)}
-.markers span{position:absolute;display:flex;align-items:center;gap:9px;white-space:nowrap;top:24%;right:98%}
-.markers span:nth-child(even){right:auto;left:98%}
-.markers span:nth-child(n+3){top:76%}
-.markers svg{color:var(--accent);width:17px}
-.markers span:after,.markers span:before{content:"";position:absolute;left:calc(100% + 15px);top:50%;width:min(8vw,130px);height:1px;background:linear-gradient(90deg,var(--line),var(--accent))}
-.markers span:before{left:calc(100% + 15px + min(8vw,130px));width:5px;height:5px;transform:translateY(-2px);background:var(--accent);box-shadow:0 0 10px #e2d7c380}
-.markers span:nth-child(even):after{left:auto;right:calc(100% + 15px);transform:rotate(180deg)}
-.markers span:nth-child(even):before{left:auto;right:calc(100% + 15px + min(8vw,130px))}
-@media(max-width:1000px){.markers{display:none}}
 .actions,.tabs{gap:8px}
 .actions a,.tabs button{background:var(--panel);border:1px dashed color-mix(in srgb,var(--line),var(--fg) 14%);height:48px;width:48px;padding:0}
 .actions .primary{width:auto;padding:0 20px;background:var(--cta);color:var(--ink);border:0}
@@ -69,14 +58,14 @@ p a{text-decoration:underline;color:var(--fg);overflow-wrap:anywhere}
 details{border-bottom:1px dashed var(--line)}
 summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:550;display:flex;justify-content:space-between;gap:12px}
 summary:after{content:'+'}
-details[open] summary:after{content:'−'}
+details[open] summary:after{transform:rotate(45deg)}
 footer.wrap{padding:42px 0;justify-content:space-between;font-size:13px}
 @media(max-width:1000px){
 #menu{display:flex}
 nav{display:none;top:109%;width:100%;background:var(--panel);border-radius:14px;padding:24px;flex-direction:column;gap:24px}
 nav.open{display:flex}
 .grid,.split{grid-template-columns:1fr;gap:16px}
-small{margin-bottom:22px}
+small{margin-bottom:40px}
 .wrap{padding:60px 0}
 }
 @media(max-width:650px){
@@ -86,7 +75,7 @@ header .brand span{display:none}
 .tools{gap:2px}
 .cream{font-size:13px;padding:0 12px}
 .hero{height:max(650px,100svh);padding-top:40px}
-canvas{width:min(116vw,60svh);margin-bottom:26px}
+.art{width:min(116vw,60svh);height:min(79vw,41svh);margin-bottom:26px}
 h1{font-size:9vw}
 .intro p{font-size:15px;max-width:85vw}
 .tabs button{padding:0 11px;font-size:13px}
@@ -94,7 +83,7 @@ h1{font-size:9vw}
 .actions .primary{padding:0 12px;font-size:13px}
 footer .brand{font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}canvas{animation:none}}
+
 
 #screen{height:auto}
 #faq{align-items:start}
@@ -114,3 +103,65 @@ footer .brand{font-size:10px}
 #status:empty{display:none}
 @media(max-width:1000px){.faq-tools{position:static}}
 
+
+/* Moving type on the two sides of the block. The repeated segment is one period. */
+.rail{position:absolute;top:56%;display:flex;width:50vw;background:linear-gradient(180deg,var(--line),var(--panel) 12%,var(--panel) 88%,var(--line));color:var(--fg);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);font:500 11px/34px unbounded,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.rail.left{right:90%;transform-origin:right;transform:rotate(-13deg)}
+.rail.right{left:90%;transform-origin:left;transform:rotate(13deg)}
+.rail div{display:flex;flex:none;gap:21px;padding-right:21px;animation:travel 22s linear infinite}
+.rail.right div{animation-direction:reverse;animation-duration:26s}
+.rail b{font:18px/34px inter;color:var(--accent)}
+@keyframes travel{to{transform:translateX(-100%)}}
+@media(max-width:850px){
+  .rail{font-size:9px;line-height:26px;top:73%}
+  .rail b{line-height:26px}
+  .rail.left{right:80%}
+  .rail.right{left:80%}
+}
+@media(max-width:650px){
+  .rail{top:90%;width:100vw}
+  .rail.left{right:60%;transform:rotate(-7deg)}
+  .rail.right{left:60%;transform:rotate(7deg)}
+}
+#motion path:last-child,.paused #motion path:first-child{display:none}
+.paused #motion path:last-child{display:block}
+@media(max-width:370px){
+  .tools button{width:32px}
+  header .cream svg{display:none}
+  .actions{gap:5px}
+  .actions .primary{padding:0 9px}
+}
+article{position:relative;overflow:hidden;transition:border-color .3s,transform .35s}
+.diagram{position:absolute;top:15px;right:24px;width:92px;height:64px;color:var(--accent);stroke:var(--line);stroke-width:1.6;overflow:visible}
+.diagram circle,.layer{fill:var(--panel);stroke:var(--accent)}
+.layer{animation:layers 4s ease-in-out infinite}
+.layer:nth-child(2){opacity:.7;animation:none}
+.layer:first-child{opacity:.42;animation-direction:reverse;--shift:5px}
+@keyframes layers{50%{transform:translateY(var(--shift,-5px))}}
+.trace{stroke:currentColor;stroke-width:2.5;stroke-dasharray:12 110;animation:packet 2.8s linear infinite}
+.layer + .trace{animation:layers 4s ease-in-out infinite}
+.trace + .trace{animation-delay:-1.4s}
+@keyframes packet{to{stroke-dashoffset:-122}}
+.bars path{stroke:currentColor;stroke-width:3;transform-origin:center;animation:signal 1.8s ease-in-out infinite alternate}
+@keyframes signal{0%,100%{transform:scaleY(.35);opacity:.5}52%{transform:scaleY(1)}}
+summary:after{font-size:20px;line-height:1;align-self:center;transition:transform .28s}
+@supports (interpolate-size:allow-keywords){
+  details{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;transition:height .3s,content-visibility .3s allow-discrete}
+  details[open]::details-content{height:auto}
+}
+@media(hover:hover) and (pointer:fine){
+  .actions a:hover,.cream:hover{transform:translateY(-3px)}
+  article:hover{transform:translateY(-5px);border-color:var(--accent)}
+  article:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px circle at var(--x) var(--y),color-mix(in srgb,var(--accent) 10%,transparent),transparent);opacity:0;transition:opacity .35s}
+  article:hover:before{opacity:1}
+}
+.paused{scroll-behavior:auto}
+.paused *,.paused *::after,.paused *::before{animation-play-state:paused!important;transition:none!important}
+.paused details::details-content{transition:none}
+.paused article:hover,.paused .actions a:hover,.paused .cream:hover{transform:none}
+.offscreen *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  html:not(.playing){scroll-behavior:auto}
+  html:not(.playing) *{animation-play-state:paused!important;transition:none!important}
+}
